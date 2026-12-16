@@ -1,0 +1,37 @@
+[package]
+name = "nsh-modbus"
+version = "0.1.0"
+edition = "2021"
+authors = ["phk-mvn"]
+description = "Modbus RTU/TCP framework and Native Shell Module (nshm) with port serialization, schemas, polling, and discovery"
+license = "MIT"
+keywords = ["nshm", "modbus", "rtu", "tcp", "serial"]
+categories = ["asynchronous", "network-programming", "hardware-support"]
+
+[features]
+default = ["rtu", "tcp", "schema", "polling", "scanner", "emulator", "blocking", "plugin"]
+
+rtu = ["dep:tokio-serial"]
+tcp = ["tokio/net", "tokio/io-util"]
+schema = []
+polling = []
+scanner = []
+emulator = []
+blocking = []
+plugin = []
+
+[dependencies]
+nsh-core = "0.9"
+tokio = { version = "1.38", features = ["sync", "time", "rt-multi-thread", "macros"] }
+bytes = "1.6"
+thiserror = "1.0"
+tracing = "0.1"
+async-trait = "0.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tokio-serial = { version = "5.4", optional = true }
+
+[dev-dependencies]
+tracing-subscriber = "0.3"
